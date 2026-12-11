@@ -270,7 +270,7 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
     <h3>Doz hesapla</h3>
     <p class="ac">Kutunun üstünde “100 litreye kaç” yazıyorsa onu girin.</p>
     <label for="etiket">Etiket dozu (100 litre için)</label>
-    <input id="etiket" type="number" inputmode="decimal" placeholder="örn. 250" step="any">
+    <input id="etiket" type="number" inputmode="decimal" placeholder="örn. 150" step="any">
     <label for="depo">Toplam su (litre)</label>
     <select id="depo">
       <option value="2000">2.000 litre — normal ilaçlama</option>
@@ -308,9 +308,10 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
     <p class="ac">Standart yıl, 16 dekar.</p>
     <table>
       <tr><th>Ürün</th><th style="text-align:right">Miktar</th></tr>
-      <tr><td>Kaptan %50 WP</td><td class="sag">45 kg</td></tr>
+      <tr><td>Kaptan %50 WP</td><td class="sag">33 kg</td></tr>
       <tr><td>Kış yağı <em>(kısılmaz)</em></td><td class="sag">50 L</td></tr>
       <tr><td>Bakır hidroksit</td><td class="sag">5 kg</td></tr>
+      <tr><td>Göztaşı (bordo için)</td><td class="sag">30 kg</td></tr>
       <tr><td>Gölleme: kükürt + kireç</td><td class="sag">50 + 25 kg</td></tr>
       <tr><td>Kalsiyum klorür</td><td class="sag">40 kg</td></tr>
       <tr><td>Regalis</td><td class="sag">2,5 kg</td></tr>
@@ -334,7 +335,7 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
     <label for="kytIs">Ne yapıldı</label>
     <select id="kytIs"></select>
     <label for="kytUrun">Atılanlar (ürün + miktar)</label>
-    <textarea id="kytUrun" rows="2" placeholder="örn. Kaptan 5 kg + yayıcı 500 cc"></textarea>
+    <textarea id="kytUrun" rows="2" placeholder="örn. Kaptan 3 kg + yayıcı 500 cc"></textarea>
     <label for="kytSu">Toplam su (litre)</label>
     <input id="kytSu" type="number" inputmode="numeric" placeholder="2000">
     <label for="kytNot">Not (isteğe bağlı)</label>
@@ -358,7 +359,7 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
   </div>
 
   <div class="kutucuk">
-    <h3>Değişmeyen 7 kural</h3>
+    <h3>Değişmeyen 8 kural</h3>
     <ol class="kurallar">
       <li><b>Bakır ve gölleme sadece kışın</b>, gözler açılmadan. Fare kulağından sonra çiçeği yakar.</li>
       <li><b>Çiçek açtığında böcek ilacı yok.</b> Arı ölürse bu çeşit tek elma tutmaz.</li>
@@ -367,6 +368,7 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
       <li><b>Dalı kesme, eğ.</b> Kuvvetli ağaçta budamak daha çok dal çıkarır. İpler şubatta sökülür.</li>
       <li><b>Piretroit alma.</b> Kızıl örümceğin doğal düşmanını öldürür, örümcek daha da patlar.</li>
       <li><b>İlaçlama 08:00-10:00</b>, çiy kalkarken. Islak yaprakta ilaç tutunmaz.</li>
+      <li><b>İlaç hazırlarken ve atarken maske, eldiven, gözlük.</b> Sadece göllemede değil, her ilaçlamada.</li>
     </ol>
   </div>
 
@@ -404,6 +406,33 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
   </div>
 
   <div class="kutucuk">
+    <h3>Kaptan dozu</h3>
+    <table>
+      <tr><th>Ürün</th><th style="text-align:right">100 L / depo</th></tr>
+      <tr><td>%50 WP (Captan 50 WP)</td><td class="sag">150 g / 3 kg</td></tr>
+      <tr><td>%80 WG (Merpan)</td><td class="sag">100 g / 2 kg</td></tr>
+    </table>
+    <div class="neden">Programdaki bütün miktarlar <b>%50'lik</b> kaptana göredir. Hasada en az: %50'lik 3 gün, %80'lik 7 gün. Yağlı ilaçla birlikte kullanılmaz.</div>
+  </div>
+
+  <div class="kutucuk">
+    <h3>Mühendisinize sorun</h3>
+    <p class="ac">Eldeki verilerle çözülemeyen konular. Cevabı alınca programa işlenir.</p>
+    <ol class="kurallar">
+      <li><span><b>Bakır:</b> takvimde 5 kg kasımda, doz tablosunda 17 kg martta yazıyor. Hangisi?</span></li>
+      <li><span><b>Kasım üresi:</b> 70 kg mı (%3,5), 100 kg mı (%5)? <b>Şelatlı çinko:</b> 2,5 kg mı, 3 kg mı?</span></li>
+      <li><span><b>Coragen ve Regalis dozu</b> etiketten doğrulanmadı.</span></li>
+      <li><span><b>Kaptanın karışımları:</b> etiket başka ürünle karışımı tavsiye etmiyor; program kalsiyum, Regalis ve böcek ilacıyla karıştırıyor.</span></li>
+      <li><span><b>Külleme:</b> programda ilacı yok. Gerekli mi, hangi ilaç?</span></li>
+      <li><span><b>Bordo bulamacı:</b> mart ortasına %1,5 olarak eklendi. Kireç miktarı, yapılışı ve kış yağıyla arası doğrulanmadı.</span></li>
+      <li><span><b>Ateş yanıklığı:</b> kış sonu bordosu dışında, çiçek döneminde ilaç gerekir mi?</span></li>
+      <li><span><b>Sulama:</b> ne zaman, ne kadar su verileceği yazılı değil.</span></li>
+      <li><span><b>İlkbahar donu:</b> çiçek dönemi için önlem yok.</span></li>
+      <li><span><b>Golden:</b> dikim ve aşı günü takvimde yok.</span></li>
+    </ol>
+  </div>
+
+  <div class="kutucuk">
     <h3>Ana ekrana ekleme</h3>
     <p class="ac">Uygulama simgesi kaybolursa veya yeni bir telefona kuracaksanız.</p>
     <ol class="sira" id="kurAdim2"></ol>
@@ -413,7 +442,8 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
     <h3>Bayide ne isteyeceksiniz</h3>
     <table>
       <tr><th>Etkili madde</th><th style="text-align:right">Bilinen adı</th></tr>
-      <tr><td>Kaptan %50 WP</td><td class="sag">Merpan</td></tr>
+      <tr><td>Kaptan %50 WP</td><td class="sag">Captan 50 WP</td></tr>
+      <tr><td>Kaptan %80 WG</td><td class="sag">Merpan</td></tr>
       <tr><td>Bakır hidroksit</td><td class="sag">Kocide</td></tr>
       <tr><td>Heksitiazoks</td><td class="sag">Nissorun</td></tr>
       <tr><td>Etoksazol</td><td class="sag">Zoom</td></tr>
@@ -424,7 +454,7 @@ textarea:focus{outline:2px solid var(--murekkep);outline-offset:1px;border-color
     </table>
     <div class="neden">Bunlar tavsiye değil, <b>tercüme listesidir.</b> Bayiye markayı değil etkili maddeyi söyleyin, ruhsatlı ve uygun fiyatlı olanı o versin. <b>Reçetesiz almayın.</b></div>
   </div>
-  <p class="dip">Sürüm 2 · Temmuz 2026 · İlk açılıştan sonra internetsiz çalışır.</p>
+  <p class="dip">Sürüm 3 · Aralık 2026 · İlk açılıştan sonra internetsiz çalışır.</p>
 </section>
 
 </main>
@@ -473,7 +503,7 @@ function evreIndeks(d){
 const P="Püskürtme",D="Damla",S="Serpme",T="Traktör",E="El işi",Y="—";
 const ISLER=[
 {a:7,g:22,son:28,t:"22-28 Temmuz",e:"Sürgün uzuyor",ad:"1. İlaçlama + Akar",y:P,k:1,yil:2026,
- u:["Kaptan 5 kg","Akar ilacı 1 depo dozu","Yayıcı 500 cc"],
+ u:["Kaptan 3 kg","Akar ilacı 1 depo dozu","Yayıcı 500 cc"],
  s:["Bir gün önce sıra arasını biç.","Depoyu yarıya doldur, karıştırıcıyı aç.","Kaptanı kovada lapa yap, süzgeçten dök.","Akar ilacını ekle.","Suyu 2.000 litreye tamamla, yayıcı en son.","08:00-10:00 arası at. Yaprağın ALTINI ıslat."],
  n:"Meyve var — akar ilacının kutusundaki hasat aralığını kontrol et."},
 {a:8,g:5,son:25,t:"5-25 Ağustos",e:"Sürgün durdu, dal esnek",ad:"Dal eğme (seçici)",y:E,k:1,
@@ -481,13 +511,13 @@ const ISLER=[
  s:["Sıra boyunca yürü. Meyvesi hiç olmayan + tepesi dimdik ağaçları seç.","Meyve tutmuş ağacı geç — meyvenin ağırlığı dalı zaten eğer.","Lidere dokunma. 3 yan dal seç.","Kalan dikey dalları eğme, dipten kes.","İpi gövde dibine bağla, her dalın üstünden geçirip aşağı çek.","Dal yatayın ALTINA insin — saat 4 gibi.","Tepede düğümle. Bir ağaç 60-90 saniye."],
  n:"İpler ŞUBATTA sökülecek — yoksa dalı boğar."},
 {a:8,g:8,son:15,t:"8-15 Ağustos",e:"Sürgün durdu",ad:"2. İlaçlama",y:P,yil:2026,
- u:["Kaptan 5 kg"],s:["Sıra arasını biç.","Kaptanı lapa yapıp dök, suyu tamamla, yayıcı en son.","Akar ilacı tekrar gerekmez — temmuzdaki hâlâ etkili."]},
+ u:["Kaptan 3 kg"],s:["Sıra arasını biç.","Kaptanı lapa yapıp dök, suyu tamamla, yayıcı en son.","Akar ilacı tekrar gerekmez — temmuzdaki hâlâ etkili."]},
 {a:9,g:15,son:30,t:"15-30 Eylül",e:"Elma olgunlaştı",ad:"HASAT",y:E,k:1,
  u:["12 kişi × 5 gün","Eczaneden iyot"],
  s:["Haftada bir iyot testi: 10 elmayı enine kes, iyot damlat, 1 dakika bekle.","Mavi-siyah = ham. Sarı = olgun. Yarısından fazlası sarıysa hasat zamanı.","Sabah serininde topla.","Çevirerek kopar, çekme — sap elmada kalsın.","Her sabah ağaç altına bak, dökülme başladıysa bekleme."],
  n:"Meysu'ya gidecekse leke ve irilik sorun değil. İlaçlama kayıtlarını hazır tut."},
 {a:9,g:25,son:5,t:"25 Eyl - 5 Ekim",e:"Yaprak hâlâ yeşil",ad:"Hasat sonrası ilaçlama",y:P,k:1,
- u:["Kaptan 5 kg"],s:["Kaptan 5 kg, tek başına."],
+ u:["Kaptan 3 kg"],s:["Kaptan 3 kg, tek başına."],
  n:"Bu ilaçlama meyve için değil YAPRAK için. Yaprak erken dökülürse gelecek yılın çiçeği zayıf olur."},
 {a:10,g:10,son:20,t:"10-20 Ekim",e:"Yapraklar hâlâ YEŞİL",ad:"Yaprak gübresi",y:P,k:1,
  u:["Üre 80 kg","Bor 3 kg","Şelatlı çinko 2,5 kg"],
@@ -504,11 +534,11 @@ const ISLER=[
  u:["Üre 70 kg","1 gün traktör"],
  s:["Yaprakların tamamen dökülmesini bekle.","Parçalayıcıyla sıra altını ve arasını öğüt.","Depoya 2.000 litre su + 70 kg üre.","Memeleri AŞAĞI çevir, ağaca değil yere püskürt."],
  n:"Karaleke kışı yerdeki yaprakta geçirir. Bu tek iş ilkbahar hastalığını yarıya indirir."},
-{a:12,g:1,son:31,t:"Aralık - Şubat",e:"Kış uykusu",ad:"Budama + temizlik",y:E,
+{a:12,g:1,son:28,sa:2,t:"Aralık - Şubat",e:"Kış uykusu",ad:"Budama + temizlik",y:E,
  u:["3 işçi × 4 gün"],
- s:["Kuru, siyah, kabuğu çökük dalları sağlam yere kadar kes.","Dipten çıkan sürgünleri dipten al.","Dalda kalmış kurumuş meyveleri tek tek topla.","Hepsini bahçeden çıkar ve YAK.","Makası her ağaçta çamaşır suyuyla sil."],
+ s:["Kuru, siyah, kabuğu çökük dalları sağlam yere kadar kes.","Dipten çıkan sürgünleri dipten al.","Küllemeli (beyaz unlu) sürgünleri hastalıklı kısmın 15 cm altından kes.","Dalda kalmış kurumuş meyveleri tek tek topla.","Hepsini bahçeden çıkar ve YAK.","Makası her ağaçta çamaşır suyuyla sil."],
  n:"Ağır budama yok — kuvvetli anaçta çok kesmek daha çok sürgün çıkarır."},
-{a:12,g:15,son:31,t:"Aralık - Ocak",e:"Yaprak tamamen döküldü",ad:"Gölleme bulamacı",y:P,k:1,
+{a:12,g:15,son:31,sa:1,t:"Aralık - Ocak",e:"Yaprak tamamen döküldü",ad:"Gölleme bulamacı",y:P,k:1,
  u:["Kükürt 50 kg","Sönmemiş kireç 25 kg"],
  s:["Yaprak tamamen dökülünce.","Kendi yaptığın bulamacı kışlık dozda at (tarif: Bilgi sayfası).","2.500 litre. Dalı sırılsıklam yap.","İlaçlamadan sonra pülverizatörü bol suyla yıka — gölleme metali aşındırır."],
  n:"Marttaki yağ ile arasında EN AZ 21 GÜN olacak. Aralık-ocakta atarsan 2 ay var."},
@@ -524,13 +554,13 @@ const ISLER=[
  s:["Dipkazan veya kök budama bıçağını tak.","Gövdeden 60-70 cm uzağa hizala.","40-50 cm derine indir.","Sıra boyunca tek geçiş — SADECE BİR TARAFTAN.","Her yıl taraf değiştir.","Sonrasında sulamayı aksatma."],
  n:"Kök kütlesi azalınca büyüme motoru küçülür, kuvvet elle uğraşmadan düşer."},
 {a:4,g:1,son:8,t:"1-8 Nisan",e:"YEŞİL ROZET",ad:"1. İlaçlama",y:P,k:1,
- u:["Kaptan 5 kg"],
- s:["Yapraklar açılıp ortada yeşil tomurcuk topu görününce at.","Kaptan 5 kg, tek başına.","Çiy kalkarken (08:00-10:00)."],
+ u:["Kaptan 3 kg"],
+ s:["Yapraklar açılıp ortada yeşil tomurcuk topu görününce at.","Kaptan 3 kg, tek başına.","Çiy kalkarken (08:00-10:00)."],
  n:"Her sabah çiy düştüğü için karaleke yağmur olmadan da bulaşıyor. Yılın en riskli penceresi burasıdır."},
 {a:4,g:10,son:16,t:"10-16 Nisan",e:"PEMBE TOMURCUK",ad:"2. İlaçlama",y:P,k:1,
- u:["Kaptan 5 kg"],
- s:["Kaptan 5 kg."],
- n:"Bu tarihten sonra BAKIR YOK. Bu tarihten sonra BÖCEK İLACI YOK — taç yaprak dökülene kadar."},
+ u:["Kaptan 3 kg"],
+ s:["Kaptan 3 kg."],
+ n:"Bu tarihten sonra BAKIR YOK. Bu tarihten sonra BÖCEK İLACI YOK — taç yaprak dökülene kadar. Bahçede külleme varsa külleme ilacı bu ilaçlamada başlar: ilacı ve dozu mühendisinize sorun, kaptan küllemeyi tutmaz."},
 {a:4,g:12,son:18,t:"12-18 Nisan",e:"Tomurcuk pembe",ad:"Bor püskürtmesi",y:P,
  u:["Bor 3 kg"],
  s:["Kaptan ilaçlamasından 2 gün sonra at.","TEK BAŞINA — kaptanla karıştırma, bor ilacı bozar.","3 kg bor + yayıcı."],
@@ -540,7 +570,7 @@ const ISLER=[
  s:["%5-10 çiçek açınca kovanları getir.","Bahçe içinde 3 ayrı gruba dağıt.","Çiçek dökülünce çıkar.","Sıra arasını çiçeklenmeden önce biç."],
  n:"BU SÜRE İÇİNDE HİÇ BÖCEK İLACI ATMA. Scarlet kendine kısırdır — arı yoksa hiç meyve tutmaz."},
 {a:5,g:8,son:15,t:"8-15 Mayıs",e:"Sürgünler 5 cm",ad:"3. İlaçlama + Regalis 1",y:P,k:1,
- u:["Kaptan 5 kg","Regalis ~1-1,5 kg","Akar ilacı 1 doz","Su düzenleyici"],
+ u:["Kaptan 3 kg","Regalis ~1-1,5 kg","Akar ilacı 1 doz","Su düzenleyici"],
  s:["Sürgünlerin 5 cm olduğunu gör, sonra at.","Depoya ÖNCE su düzenleyici koy — kireçli su Regalis'i bozar.","Regalis'i ekle.","Kaptanı lapa yapıp ekle.","Akar ilacını ekle.","Suyu tamamla, yayıcı en son."],
  n:"BU DEPOYA KALSİYUM KOYMA — kalsiyum Regalis'i etkisizleştirir."},
 {a:5,g:20,son:31,t:"20-31 Mayıs",e:"Meyve fındık büyüklüğünde",ad:"Meyve seyreltme",y:E,k:1,
@@ -548,22 +578,23 @@ const ISLER=[
  s:["Meyve 10-15 mm olunca başla.","Bir demette 4-5 elma olur — ortadaki en büyüğünü bırak.","Diğerlerini kopar.","Bıraktıkların arası bir karış (15 cm).","Çürük, lekeli, çarpık olanı bırakma.","Genç ağaçlarda daha sert seyrelt."],
  n:"Seyreltmezsen meyve küçük kalır ve ertesi yıl bahçe boş geçer."},
 {a:5,g:25,son:31,t:"25-31 Mayıs",e:"Meyve tutumu +2-3 hafta",ad:"4. İlaçlama + Kalsiyum 1",y:P,
- u:["Kaptan 5 kg","Kalsiyum 10 kg"],
- s:["Depoyu yarıya doldur, karıştırıcıyı aç.","ÖNCE kalsiyum 10 kg (gübre olduğu için önce girer).","SONRA kaptan 5 kg, kovada lapa yapılmış.","Suyu tamamla, yayıcı en son.","08:00-10:00 arası. Öğle sıcağında asla."],
+ u:["Kaptan 3 kg","Kalsiyum 10 kg"],
+ s:["Depoyu yarıya doldur, karıştırıcıyı aç.","ÖNCE kalsiyum 10 kg (gübre olduğu için önce girer).","SONRA kaptan 3 kg, kovada lapa yapılmış.","Suyu tamamla, yayıcı en son.","08:00-10:00 arası. Öğle sıcağında asla."],
  n:"Kalsiyum programı burada başlar: toplam 4 uygulama. Damladan verilirse meyveye ulaşmaz."},
 {a:6,g:1,son:10,t:"1-10 Haziran",e:"Regalis 1'den 3-4 hafta sonra",ad:"5. İlaçlama + Regalis 2",y:P,k:1,
- u:["Kaptan 5 kg","Regalis ~1-1,5 kg","Coragen 400 cc"],
- s:["Su düzenleyici → Regalis → kaptan → içkurdu ilacı → yayıcı.","Yine kalsiyum yok.","İki Regalis uygulaması yeterlidir."]},
+ u:["Kaptan 3 kg","Regalis ~1-1,5 kg","Coragen 400 cc"],
+ s:["Su düzenleyici → Regalis → kaptan → içkurdu ilacı → yayıcı.","Yine kalsiyum yok.","İki Regalis uygulaması yeterlidir.","İçkurdu ilacının günü tahminidir: feromon tuzağı sayımına ve ilçe tarımın tahmin-uyarı duyurusuna göre ayarla."],
+ n:"Coragen dozu (400 cc) etiketten doğrulanmadı — kutudaki 100 litre dozunu 20 ile çarpın."},
 {a:6,g:1,son:25,t:"1-25 Haziran",e:"Ceviz büyüklüğü",ad:"Damla gübre",y:D,
  u:["Amonyum sülfat 250 kg","Potasyum sülfat 100 kg"],
  s:["Bahçeye bak: meyve iyi tuttu mu?","Tuttuysa azot ver. Tutmadıysa azotu atla, sadece potasyum ver.","Aylık miktarı haftalık dozlara böl.","Sulamanın son üçte birinde ver, sonra boruları 20-30 dk yıka."],
  n:"30 Haziran'da azot her halükârda biter."},
 {a:6,g:15,son:22,t:"15-22 Haziran",e:"Ceviz büyüklüğü",ad:"6. İlaçlama + Kalsiyum 2",y:P,
- u:["Kaptan 5 kg","Kalsiyum 10 kg"],
+ u:["Kaptan 3 kg","Kalsiyum 10 kg"],
  s:["Kalsiyum 1'den 14 gün sonra.","Önce kalsiyum, sonra kaptan, en son yayıcı."]},
 {a:7,g:1,son:8,t:"1-8 Temmuz",e:"Meyve irileşiyor",ad:"7. İlaçlama + Kalsiyum 3",y:P,
- u:["Kaptan 5 kg","Kalsiyum 10 kg","Delegate 500 cc"],
- s:["Önce kalsiyum, sonra kaptan, sonra içkurdu ilacı, en son yayıcı.","İçkurdu ilacı haziranda kullandığından FARKLI GRUP olacak."],
+ u:["Kaptan 3 kg","Kalsiyum 10 kg","Delegate 800 g"],
+ s:["Önce kalsiyum, sonra kaptan, sonra içkurdu ilacı, en son yayıcı.","İçkurdu ilacı haziranda kullandığından FARKLI GRUP olacak.","Delegate granüldür: etiket dozu 100 litreye 40 g, depoya 800 g. Hasada en az 7 gün.","Günü tahminidir: feromon tuzağı ve tahmin-uyarı duyurusuna göre ayarla."],
  n:"Bu aydan sonra hasat aralığına dikkat — kutudaki 'hasada kaç gün kala' yazısı."},
 {a:7,g:1,son:31,t:"Temmuz boyunca",e:"Meyve irileşiyor",ad:"Damla potasyum",y:D,
  u:["Potasyum sülfat 100 kg"],
@@ -573,13 +604,37 @@ const ISLER=[
  u:["3 işçi × 2 gün"],
  s:["Sadece dikey obur dalları dipten al.","Kırmızı şeritli aşı dallarına dokunma.","Toplu yaprak alma — güneş yanığı olur."]},
 {a:8,g:1,son:10,t:"1-10 Ağustos",e:"Meyve irileşiyor",ad:"8. İlaçlama + Kalsiyum 4",y:P,k:1,
- u:["Kaptan 5 kg","Kalsiyum 10 kg"],
+ u:["Kaptan 3 kg","Kalsiyum 10 kg"],
  s:["Sezonun son kalsiyumu, hasada 3-4 hafta kala.","Önce kalsiyum, sonra kaptan, en son yayıcı.","Hasat aralığını mutlaka kontrol et."],
- n:"Geç dönem kalsiyumu acı beneğe karşı en etkili olanıdır."}
+ n:"Geç dönem kalsiyumu acı beneğe karşı en etkili olanıdır."},
+{a:3,g:22,son:31,t:"22-31 Mart",e:"FARE KULAĞI",ad:"Karaleke ilk ilaçlama",y:P,k:1,
+ u:["Kaptan 3 kg"],
+ s:["Çiçek gözleri kabardığında at.","Kış yağının üstünden en az 14 gün geçmiş olmalı.","Kaptan 3 kg, tek başına; yayıcı en son.","Çiy kalkarken (08:00-10:00)."],
+ n:"Bakanlık talimatında karalekenin ilk ilaçlaması budur. Eski programda yoktu, mücadele nisana kalıyordu."},
+{a:4,g:28,son:5,t:"28 Nisan - 5 Mayıs",e:"TAÇ YAPRAK DÖKÜMÜ",ad:"Taç yaprak ilaçlaması",y:P,k:1,
+ u:["Kaptan 3 kg"],
+ s:["Taç yaprakların %70-80'i dökülünce at.","Önce kovanların bahçeden çıktığından emin ol — kaptan arıya zararlıdır.","Kaptan 3 kg; yayıcı en son.","Hava yağışlı veya çiyli gidiyorsa sonraki ilaçlamayı 10 günden fazla bekletme."],
+ n:"Eski programda pembe tomurcuktan mayıs ortasına kadar ilaçlama yoktu. Karalekenin en çok bulaştığı dönem burasıdır. Külleme ilacı kullanılıyorsa ikincisi de bu ilaçlamaya denk gelir."},
+{a:4,g:20,son:30,t:"20-30 Nisan",e:"Çiçek",ad:"İçkurdu feromon tuzağı",y:E,
+ u:["Feromon tuzağı"],
+ s:["Tuzak sayısını ve asma gününü ilçe tarım müdürlüğüne sor.","Haftada bir kelebek say, Kayıt sayfasına not et.","Coragen ve Delegate günlerini bu sayıma ve tahmin-uyarı duyurusuna göre belirle."],
+ n:"Takvimdeki 1-10 Haziran ve 1-8 Temmuz tarihleri tahminidir. İçkurdu ilacı, larva çıkışına denk gelmezse boşa gider."},
+{a:12,g:1,son:20,t:"1-20 Aralık",e:"Kış uykusu",ad:"Golden fidan siparişi",y:Y,
+ u:["Golden fidan","10 aşı kalemi"],
+ s:["11. sıradaki boşlukları say.","O kadar Golden fidan + 10 aşı kalemi sipariş et.","Dikim ve aşı gününü fidancıya veya mühendisine sor; takvimde henüz yok."],
+ n:"Scarlet kendine kısırdır, tozlayıcı çeşit olmadan meyve tutmaz."},
+{a:7,g:15,son:31,t:"15-31 Temmuz",e:"Meyve irileşiyor",ad:"Toprak + yaprak analizi",y:Y,
+ u:["Laboratuvar ücreti"],
+ s:["Laboratuvarı ara: örnek alma zamanını ve yöntemini sor (yaprak örneği genelde yaz ortasında alınır).","Sonucu mühendisine göster.","Gübre miktarlarını sonuca göre düzelt."],
+ n:"Programdaki gübre miktarları analize dayanmıyor. Kireçli toprakta yüzeye serpilen fosfor köke ulaşmayabilir."},
+{a:3,g:12,son:20,t:"12-20 Mart",e:"Gözler kabarmış, yeşil uç yok",ad:"Bordo bulamacı",y:P,
+ u:["Göztaşı 30 kg (%1,5)","Kireç — miktarını sorun"],
+ s:["Budama bittikten sonra, gözler kabarmış ama yeşil uç henüz çıkmamışken at.","%1,5'lik bordo bulamacı: 100 litre suya 1,5 kg göztaşı, 2.000 litreye 30 kg.","Tek başına atılır, hiçbir şeyle karışmaz.","Yeşil uç çıktıysa ATMA — bakır çiçeği ve meyveyi yakar.","Sonrasında pülverizatörü bol suyla yıka."],
+ n:"Bakanlığın ateş yanıklığı talimatındaki kış sonu uygulamasıdır. Kireç miktarı, yapılışı ve kış yağıyla arasında kaç gün olacağı doğrulanmadı — atmadan önce mühendisinize sorun."}
 ];
 
 /* ---------- KARIŞIM ---------- */
-const URUNLER=["Kaptan","Bakır","Gölleme bulamacı","Kış yağı","Kükürt","Kalsiyum","Bor","Şelatlı çinko","Regalis","Akar ilacı","Coragen / Delegate","Üre (yaprak)","Yayıcı"];
+const URUNLER=["Kaptan","Bakır","Bordo bulamacı","Gölleme bulamacı","Kış yağı","Kükürt","Kalsiyum","Bor","Şelatlı çinko","Regalis","Akar ilacı","Coragen / Delegate","Üre (yaprak)","Yayıcı"];
 const YASAK={
  "Kış yağı|Kükürt":["21 GÜN ARA","Şiddetli yaprak yanığı yapar"],
  "Kış yağı|Gölleme bulamacı":["21 GÜN ARA","Şiddetli yanık — ikisini de kullanıyorsunuz, dikkat"],
@@ -588,7 +643,7 @@ const YASAK={
  "Bor|Kaptan":["AYRI GEÇ","Bor kaptanı depoda bozar — boş su atmış olursunuz"],
  "Bor|Şelatlı çinko":["KARIŞIR","Şelatlı olduğu için sorun yok. Çinko sülfat karışmaz"],
  "Kalsiyum|Regalis":["AYRI GEÇ","Kalsiyum Regalis'i etkisizleştirir"],
- "Kalsiyum|Kükürt":["AYRI GEÇ","Alçı çöker, depo ve memeler tıkanır"],
+ "Kalsiyum|Kükürt":["AYRI GEÇ","Aynı depoya koymayın. Alçı çökmesi asıl kalsiyum + sülfatlı gübrede olur"],
  "Gölleme bulamacı|Kaptan":["AYRI GEÇ","Gölleme tek başına atılır"],
  "Gölleme bulamacı|Bakır":["AYRI GEÇ","İkisi de kışlık, aynı depoya konmaz"]
 };
@@ -599,20 +654,42 @@ function karisimSor(a,b){
   if(YASAK[k1])return YASAK[k1];
   if(YASAK[k2])return YASAK[k2];
   if(a==="Gölleme bulamacı"||b==="Gölleme bulamacı")return["AYRI GEÇ","Gölleme hiçbir şeyle karışmaz"];
+  if(a==="Bordo bulamacı"||b==="Bordo bulamacı")return["AYRI GEÇ","Bordo bulamacı tek başına atılır"];
   if(a==="Bakır"||b==="Bakır")return["AYRI GEÇ","Bakır tek başına atılır"];
+  if(a==="Yayıcı"||b==="Yayıcı")return["KARIŞIR","Yayıcı her zaman en son konur"];
+  if(a==="Kaptan"||b==="Kaptan")return["ÖNCE DENEYİN","Kaptan etiketi başka ürünle karışımı tavsiye etmiyor. Kovada küçük bir ön karışım deneyin; çökme veya topaklanma olursa ayrı atın"];
   return["KARIŞIR","Aynı depoya konabilir. Sıra: gübre → toz ilaç → sıvı ilaç → yayıcı"];
 }
 
-/* ---------- KAYIT ---------- */
+/* ---------- İŞARETLER ---------- */
 let bitti={};
-try{bitti=JSON.parse(localStorage.getItem("bahce_bitti")||"{}")}catch(e){bitti={}}
-function kaydet(){try{localStorage.setItem("bahce_bitti",JSON.stringify(bitti))}catch(e){}}
+try{bitti=JSON.parse(localStorage.getItem("bahce_bitti2")||"{}")}catch(e){bitti={}}
+function kaydet(){try{localStorage.setItem("bahce_bitti2",JSON.stringify(bitti))}catch(e){}}
+
+/* ---------- TARİH ---------- */
+const AYGUN=[0,31,28,31,30,31,30,31,31,30,31,30,31];
+function doy(a,g){let n=g;for(let m=1;m<a;m++)n+=AYGUN[m];return n}
+function pencere(i){
+  const b=doy(i.a,i.g);
+  const sa=i.sa||(i.son>=i.g?i.a:(i.a%12)+1);
+  const s=doy(sa,Math.min(i.son,AYGUN[sa]));
+  return{b,sa,sure:(s-b+365)%365};
+}
+function durum(i,bugun){
+  const t=doy(bugun.getMonth()+1,bugun.getDate()),p=pencere(i),y=bugun.getFullYear();
+  const gecen=(t-p.b+365)%365, kalan=(p.b-t+365)%365;
+  const icinde=gecen<=p.sure;
+  const sonYil=p.b<=t?y:y-1, gelecekYil=p.b>t?y:y+1;
+  /* işaret ve yıl: iş bitene, sonra da gelecek seferine 45 gün kalana kadar son seferin yılı */
+  const yil=icinde?sonYil:(kalan<=45?gelecekYil:sonYil);
+  return{icinde,kalan,gecen,bitis:p.sure-gecen,yil};
+}
 
 /* ---------- ÇİZ ---------- */
 const TIK='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
 function rozetSinif(y){return y==="Püskürtme"?"p":y==="Damla"||y==="Serpme"?"d":y==="—"?"":"e"}
-function kart(i,idx){
-  const id="i"+idx, ok=bitti[id];
+function kart(i,idx,yil){
+  const id="i"+idx+"@"+yil, ok=bitti[id];
   return `<article class="is ${i.k?'kritik':''} ${ok?'bitti':''}" data-id="${id}">
    <div class="is-bas">
      <div class="kutu ${ok?'dolu':''}" data-tik="1" role="checkbox" aria-checked="${ok?'true':'false'}" tabindex="0">${TIK}</div>
@@ -629,29 +706,29 @@ function kart(i,idx){
      ${i.n?`<div class="neden"><b>Dikkat:</b> ${i.n}</div>`:''}
    </div></article>`;
 }
-function gunNo(a,g){return a*100+g}
+let GORUNEN=[];
 function ciz(){
-  const bugun=new Date(), bg=gunNo(bugun.getMonth()+1,bugun.getDate());
+  const bugun=new Date();
   const ei=evreIndeks(bugun);
   document.getElementById("evreAd").textContent=EVRELER[ei].ad;
   document.getElementById("serit").innerHTML=EVRELER.map((e,i)=>
     `<i class="${i<ei?'gecti':i===ei?'simdi':''}" title="${e.ad}"></i>`).join('');
 
-  const puan=i=>{let b=gunNo(i.a,i.g);let d=b-bg;if(d<-40)d+=1200;return d};
-  const sirali=ISLER.map((i,x)=>({i,x,d:puan(i)})).sort((a,b)=>a.d-b.d);
-  const simdi=sirali.filter(o=>o.d<=6&&o.d>=-25);
-  const sonra=sirali.filter(o=>!simdi.includes(o)).slice(0,4);
+  GORUNEN=ISLER.map((i,x)=>({i,x,st:durum(i,bugun)})).filter(o=>!o.i.yil||(o.i.yil===o.st.yil&&o.i.yil===bugun.getFullYear()));
+  const simdi=GORUNEN.filter(o=>o.st.icinde||o.st.kalan<=7)
+    .sort((a,b)=>(a.st.icinde?a.st.bitis:1000+a.st.kalan)-(b.st.icinde?b.st.bitis:1000+b.st.kalan));
+  const sonra=GORUNEN.filter(o=>!simdi.includes(o)).sort((a,b)=>a.st.kalan-b.st.kalan).slice(0,4);
 
   document.getElementById("listBugun").innerHTML = simdi.length
-    ? simdi.map(o=>kart(o.i,o.x)).join('')
+    ? simdi.map(o=>kart(o.i,o.x,o.st.yil)).join('')
     : `<div class="kutucuk"><p class="ac" style="margin:0">Bu hafta yapılacak iş yok. Sıradakine bakın.</p></div>`;
-  document.getElementById("listSonra").innerHTML = sonra.map(o=>kart(o.i,o.x)).join('');
+  document.getElementById("listSonra").innerHTML = sonra.map(o=>kart(o.i,o.x,o.st.yil)).join('');
 
   const AYLAR=["","OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
   let h="",son=-1;
-  ISLER.map((i,x)=>({i,x})).sort((a,b)=>gunNo(a.i.a,a.i.g)-gunNo(b.i.a,b.i.g)).forEach(o=>{
+  GORUNEN.slice().sort((a,b)=>doy(a.i.a,a.i.g)-doy(b.i.a,b.i.g)).forEach(o=>{
     if(o.i.a!==son){h+=`<h2 class="bolum" id="ay-${o.i.a}">${AYLAR[o.i.a]}</h2>`;son=o.i.a}
-    h+=kart(o.i,o.x);
+    h+=kart(o.i,o.x,o.st.yil);
   });
   document.getElementById("listTakvim").innerHTML=h;
 }
@@ -722,13 +799,14 @@ function yilCiz(){
   const suAy=new Date().getMonth()+1;
   let html="";
   for(let a=1;a<=12;a++){
-    const noktalar=ISLER.filter(i=>i.a===a).map(i=>`<i class="${rozetSinif(i.y)}" title="${i.ad}"></i>`).join("");
+    const noktalar=GORUNEN.map(o=>o.i).filter(i=>{const sa=pencere(i).sa;return i.a<=sa?(a>=i.a&&a<=sa):(a>=i.a||a<=sa)}).map(i=>`<i class="${rozetSinif(i.y)}" title="${i.ad}"></i>`).join("");
     html+=`<div class="ayk ${a===suAy?"simdi":""}" data-ay="${a}"><b>${AY_KISA[a]}</b><div class="noktalar">${noktalar}</div></div>`;
   }
   el.innerHTML=html;
   el.addEventListener("click",ev=>{
     const k=ev.target.closest(".ayk"); if(!k)return;
-    const hedef=document.getElementById("ay-"+k.dataset.ay);
+    let hedef=null;
+    for(let n=0,ay=+k.dataset.ay;n<12&&!hedef;n++,ay=ay>1?ay-1:12)hedef=document.getElementById("ay-"+ay);
     if(hedef)hedef.scrollIntoView({behavior:"smooth",block:"start"});
   });
 }
@@ -736,13 +814,13 @@ yilCiz();
 
 /* ---------- REÇETELER ---------- */
 const RECETELER=[
-{ad:"Kaptan tek — Yeşil rozet / Pembe tomurcuk / Hasat sonrası",L:2000,u:[["Kaptan — kovada lapa yap",5,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"Çiy kalkarken atın (08:00-10:00)."},
+{ad:"Kaptan tek — Fare kulağı / Yeşil rozet / Pembe tomurcuk / Taç yaprak / Hasat sonrası",L:2000,u:[["Kaptan — kovada lapa yap",3,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"Çiy kalkarken atın (08:00-10:00). Çiçek açıkken atmayın, arıya zararlıdır. Doz %50'lik kaptan içindir: Merpan %80'liktir, depoya 2 kg konur."},
 {ad:"Bor püskürtmesi — Nisan",L:2000,u:[["Bor (Etidot-67 / Solubor)",3,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"TEK BAŞINA — kaptanla karıştırmayın, bor kaptanı depoda bozar. Dozu asla artırmayın."},
-{ad:"Kaptan + Regalis 1 + akar — Mayıs",L:2000,u:[["Su düzenleyici — İLK GİRER",null,"etikete göre"],["Regalis",1.25,"kg"],["Kaptan — kovada lapa yap",5,"kg"],["Akar ilacı (Nissorun / Zoom)",null,"etikete göre"],["Yayıcı — EN SON",500,"cc"]],n:"BU DEPOYA KALSİYUM KONMAZ — kalsiyum Regalis'i etkisizleştirir. Kayseri suyu kireçlidir, su düzenleyici şart."},
-{ad:"Kaptan + Regalis 2 + Coragen — Haziran",L:2000,u:[["Su düzenleyici — İLK GİRER",null,"etikete göre"],["Regalis",1.25,"kg"],["Kaptan — kovada lapa yap",5,"kg"],["Coragen",400,"cc"],["Yayıcı — EN SON",500,"cc"]],n:"Yine kalsiyum yok. Regalis 1'den 3-4 hafta sonra."},
-{ad:"Kaptan + Kalsiyum — Mayıs sonu / Haziran / Ağustos",L:2000,u:[["Kalsiyum klorür — ÖNCE girer",10,"kg"],["Kaptan — kovada lapa yap",5,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"Öğle sıcağında atmayın. Regalis ile aynı depoya konmaz. Damladan verilmez."},
-{ad:"Kaptan + Kalsiyum + Delegate — Temmuz",L:2000,u:[["Kalsiyum klorür — ÖNCE girer",10,"kg"],["Kaptan — kovada lapa yap",5,"kg"],["Delegate",500,"cc"],["Yayıcı — EN SON",500,"cc"]],n:"İçkurdu ilacı hazirandakinden FARKLI grup olacak. Hasat aralığını kontrol edin."},
-{ad:"Kaptan + akar ilacı — Temmuz (2026)",L:2000,u:[["Kaptan — kovada lapa yap",5,"kg"],["Akar ilacı (Nissorun / Zoom)",null,"etikete göre"],["Yayıcı — EN SON",500,"cc"]],n:"Yaprağın ALTINI ıslatın. Meyve varsa akar ilacının hasat aralığını kontrol edin."},
+{ad:"Kaptan + Regalis 1 + akar — Mayıs",L:2000,u:[["Su düzenleyici — İLK GİRER",null,"etikete göre"],["Regalis",1.25,"kg"],["Kaptan — kovada lapa yap",3,"kg"],["Akar ilacı (Nissorun / Zoom)",null,"etikete göre"],["Yayıcı — EN SON",500,"cc"]],n:"BU DEPOYA KALSİYUM KONMAZ — kalsiyum Regalis'i etkisizleştirir. Kayseri suyu kireçlidir, su düzenleyici şart."},
+{ad:"Kaptan + Regalis 2 + Coragen — Haziran",L:2000,u:[["Su düzenleyici — İLK GİRER",null,"etikete göre"],["Regalis",1.25,"kg"],["Kaptan — kovada lapa yap",3,"kg"],["Coragen",400,"cc"],["Yayıcı — EN SON",500,"cc"]],n:"Yine kalsiyum yok. Regalis 1'den 3-4 hafta sonra."},
+{ad:"Kaptan + Kalsiyum — Mayıs sonu / Haziran / Ağustos",L:2000,u:[["Kalsiyum klorür — ÖNCE girer",10,"kg"],["Kaptan — kovada lapa yap",3,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"Öğle sıcağında atmayın. Regalis ile aynı depoya konmaz. Damladan verilmez."},
+{ad:"Kaptan + Kalsiyum + Delegate — Temmuz",L:2000,u:[["Kalsiyum klorür — ÖNCE girer",10,"kg"],["Kaptan — kovada lapa yap",3,"kg"],["Delegate 250 WG (granül)",0.8,"kg"],["Yayıcı — EN SON",500,"cc"]],n:"İçkurdu ilacı hazirandakinden FARKLI grup olacak. Hasat aralığını kontrol edin."},
+{ad:"Kaptan + akar ilacı — Temmuz (2026)",L:2000,u:[["Kaptan — kovada lapa yap",3,"kg"],["Akar ilacı (Nissorun / Zoom)",null,"etikete göre"],["Yayıcı — EN SON",500,"cc"]],n:"Yaprağın ALTINI ıslatın. Meyve varsa akar ilacının hasat aralığını kontrol edin."},
 {ad:"Yaprak gübresi — Ekim",L:2000,u:[["Üre — ılık suda eritip süz",80,"kg"],["Bor",3,"kg"],["Şelatlı çinko",2.5,"kg"]],n:"Yapraklar hâlâ YEŞİLKEN, yaprağa püskürtün. Üçü aynı depoda karışır."},
 {ad:"Bakır — Kasım",L:2000,u:[["Bakır hidroksit",5,"kg"]],n:"Tek başına. Yaprakların %50-70'i dökülünce. Fare kulağından sonra ASLA."},
 {ad:"Yere üre — yaprak öğütme, Kasım",L:2000,u:[["Üre",70,"kg"]],n:"Memeleri AŞAĞI çevirin — ağaca değil yerdeki öğütülmüş yaprağa."},
@@ -777,6 +855,7 @@ function recCiz(){
   else dip=`Deponuz (${trNum(L,0)} L) tam uygulamadan (${trNum(r.L,0)} L) büyük — depoyu ${trNum(r.L,0)} litreye kadar doldurun, tabloyu ${trNum(r.L,0)} litre seçerek okuyun.`;
   recSonuc.innerHTML=`<table><tr><th>Sıra ile depoya</th><th style="text-align:right">${trNum(L,0)} litre için</th></tr>${rows}</table>
    <div class="neden" style="margin-top:12px"><b>${dip}</b> Karıştırıcı depo boşalana kadar durmaz. Karışım hazırlandığı gün biter, depoda gecelemez.</div>
+   ${r.u.length>2&&r.u.some(u=>u[0].indexOf("Kaptan")===0)?`<div class="neden" style="margin-top:10px"><b>Ön karışım:</b> Kaptan etiketi başka ürünle karışımı tavsiye etmiyor. İlk seferde kovada küçük bir deneme yapın; çökme veya topaklanma olursa ayrı atın.</div>`:""}
    ${r.n?`<div class="neden" style="background:var(--bakir-zemin);margin-top:10px"><b>Dikkat:</b> ${r.n}</div>`:""}`;
 }
 recIs.addEventListener("change",recCiz);
