@@ -54,7 +54,7 @@ header .alt{margin:2px 0 0;font-size:13px;opacity:.7}
 .serit-alt{display:flex;justify-content:space-between;font-size:11px;color:var(--soluk)}
 
 /* ---- KARTLAR ---- */
-h2.bolum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk);margin:22px 0 10px;font-weight:700}
+h2.bolum{scroll-margin-top:160px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk);margin:22px 0 10px;font-weight:700}
 .is{
   background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;
   margin-bottom:10px;box-shadow:var(--golge);overflow:hidden;
@@ -688,7 +688,7 @@ function durum(i,bugun){
 /* ---------- ÇİZ ---------- */
 const TIK='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';
 function rozetSinif(y){return y==="Püskürtme"?"p":y==="Damla"||y==="Serpme"?"d":y==="—"?"":"e"}
-function kart(i,idx,yil){
+function kart(i,idx,yil,devam){
   const id="i"+idx+"@"+yil, ok=bitti[id];
   return `<article class="is ${i.k?'kritik':''} ${ok?'bitti':''}" data-id="${id}">
    <div class="is-bas">
@@ -696,7 +696,7 @@ function kart(i,idx,yil){
      <div class="is-ort">
        <div class="is-tarih">${i.t}${i.yil?' · '+i.yil:''}</div>
        <div class="is-ad">${i.ad}</div>
-       <div><span class="rozet ${rozetSinif(i.y)}">${i.y}</span><span class="rozet">${i.e}</span></div>
+       <div><span class="rozet ${rozetSinif(i.y)}">${i.y}</span><span class="rozet">${i.e}</span>${devam?'<span class="rozet e">Devam ediyor</span>':''}</div>
      </div>
      <div class="ok">›</div>
    </div>
@@ -725,11 +725,14 @@ function ciz(){
   document.getElementById("listSonra").innerHTML = sonra.map(o=>kart(o.i,o.x,o.st.yil)).join('');
 
   const AYLAR=["","OCAK","ŞUBAT","MART","NİSAN","MAYIS","HAZİRAN","TEMMUZ","AĞUSTOS","EYLÜL","EKİM","KASIM","ARALIK"];
-  let h="",son=-1;
-  GORUNEN.slice().sort((a,b)=>doy(a.i.a,a.i.g)-doy(b.i.a,b.i.g)).forEach(o=>{
-    if(o.i.a!==son){h+=`<h2 class="bolum" id="ay-${o.i.a}">${AYLAR[o.i.a]}</h2>`;son=o.i.a}
-    h+=kart(o.i,o.x,o.st.yil);
-  });
+  let h="";
+  const kapsar=(i,a)=>{const sa=pencere(i).sa;return i.a<=sa?(a>=i.a&&a<=sa):(a>=i.a||a<=sa)};
+  for(let a=1;a<=12;a++){
+    const ay=GORUNEN.filter(o=>kapsar(o.i,a))
+      .sort((x,y)=>((x.i.a===a?0:-100)+(x.i.a===a?x.i.g:0))-((y.i.a===a?0:-100)+(y.i.a===a?y.i.g:0)));
+    h+=`<h2 class="bolum" id="ay-${a}">${AYLAR[a]}</h2>`;
+    h+=ay.length?ay.map(o=>kart(o.i,o.x,o.st.yil,o.i.a!==a)).join(''):`<div class="kutucuk"><p class="ac" style="margin:0">Bu ay planlı iş yok.</p></div>`;
+  }
   document.getElementById("listTakvim").innerHTML=h;
 }
 ciz();
@@ -805,8 +808,7 @@ function yilCiz(){
   el.innerHTML=html;
   el.addEventListener("click",ev=>{
     const k=ev.target.closest(".ayk"); if(!k)return;
-    let hedef=null;
-    for(let n=0,ay=+k.dataset.ay;n<12&&!hedef;n++,ay=ay>1?ay-1:12)hedef=document.getElementById("ay-"+ay);
+    const hedef=document.getElementById("ay-"+k.dataset.ay);
     if(hedef)hedef.scrollIntoView({behavior:"smooth",block:"start"});
   });
 }

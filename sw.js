@@ -1,5 +1,5 @@
 /* Scarlet Elma Bahçesi — çevrimdışı önbellek */
-const SURUM = "bahce-v3.0";
+const SURUM = "bahce-v3.1";
 const DOSYALAR = [
   "./",
   "./index.html",
